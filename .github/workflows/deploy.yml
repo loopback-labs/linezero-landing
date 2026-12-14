@@ -34,6 +34,8 @@ jobs:
         env:
           # Set the WHATSAPP_NUMBER repository variable under Settings → Secrets and variables → Actions → Variables
           VITE_WHATSAPP_NUMBER: ${{ vars.WHATSAPP_NUMBER }}
+          # Optional: public URL for canonical/OG tags and the sitemap (defaults to the github.io URL)
+          VITE_SITE_URL: ${{ vars.SITE_URL }}
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

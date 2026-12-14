@@ -13,6 +13,14 @@ npm run dev
 
 `npm run build` outputs to `dist/`; `npm run preview` serves it.
 
+## SEO
+
+`npm run build` also prerenders the page (`scripts/prerender.mjs`): `dist/index.html` ships the full page HTML,
+which React hydrates. The script also injects the canonical URL, Open Graph and Twitter tags, and JSON-LD
+(Organization, SoftwareApplication, FAQPage built from `src/content/faq.js`), and writes `dist/sitemap.xml`.
+Tags and copy live in `src/seo.js`; the share image is `public/og-image.png` (1200×630).
+URLs use `VITE_SITE_URL` (repo variable `SITE_URL`), defaulting to https://loopback-labs.github.io/linezero-landing/.
+
 ## Demo form
 
 Submitting the form opens WhatsApp with the clinic's details prefilled, addressed to `VITE_WHATSAPP_NUMBER`
