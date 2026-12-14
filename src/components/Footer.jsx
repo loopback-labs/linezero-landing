@@ -8,7 +8,7 @@ export default function Footer() {
         <div className="flex flex-col sm:flex-row items-center gap-gutter-sm">
           <Logo className="h-6" />
           <span className="font-body text-body-sm text-light-on-surface-variant">
-            <span className="hidden sm:inline">· </span>Queue &amp; WhatsApp alerts for Indian clinics
+            <span className="hidden sm:inline">· </span>Queue &amp; WhatsApp alerts for clinics
           </span>
         </div>
         <p className="font-body text-body-sm text-light-on-surface-variant">© 2026 LineZero Technologies</p>

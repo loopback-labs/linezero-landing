@@ -11,5 +11,5 @@ const app = (
 );
 
 // Production HTML is prerendered (scripts/prerender.mjs); the dev server serves an empty root.
-if (root.hasChildNodes()) hydrateRoot(root, app);
+if (root.firstElementChild) hydrateRoot(root, app);
 else createRoot(root).render(app);

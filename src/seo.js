@@ -5,7 +5,7 @@ export const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://loopback-labs
 
 export const TITLE = 'LineZero for Clinics — Cut Waiting Room Chaos & Front-Desk Calls';
 export const DESCRIPTION =
-  'Free live queue and WhatsApp alerts for clinics in India. Patients book on WhatsApp, wait at home, and get a "leave now" alert based on live traffic. No app, no hardware, ₹0/month.';
+  'Free live queue and WhatsApp alerts for clinics in India. Patients book on WhatsApp, wait at home, and walk in right on time. No app needed.';
 export const OG_IMAGE = `${SITE_URL}og-image.png`;
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -18,6 +18,7 @@ export function structuredData() {
       name: 'LineZero Technologies',
       url: SITE_URL,
       logo: `${SITE_URL}linezero-logo.jpeg`,
+      areaServed: { '@type': 'Country', name: 'India' },
     },
     {
       '@context': 'https://schema.org',
@@ -28,8 +29,13 @@ export function structuredData() {
       applicationCategory: 'BusinessApplication',
       applicationSubCategory: 'Clinic queue management',
       operatingSystem: 'Web, WhatsApp',
-      areaServed: { '@type': 'Country', name: 'India' },
-      offers: { '@type': 'Offer', name: 'Standard Clinic', price: '0', priceCurrency: 'INR' },
+      offers: {
+        '@type': 'Offer',
+        name: 'Standard Clinic',
+        price: '0',
+        priceCurrency: 'INR',
+        areaServed: { '@type': 'Country', name: 'India' },
+      },
       publisher: { '@type': 'Organization', name: 'LineZero Technologies' },
     },
     {
@@ -44,14 +50,18 @@ export function structuredData() {
   ];
 }
 
-/** Tags injected into <head> at build time (title and description live in index.html). */
+/**
+ * Tags injected into <head> at build time (the <title> lives in index.html).
+ * India targeting lives only here, in metadata; the visible copy stays international.
+ */
 export function headTags() {
   const meta = [
+    `<meta name="description" content="${esc(DESCRIPTION)}" />`,
     `<link rel="canonical" href="${SITE_URL}" />`,
     '<meta name="robots" content="index, follow, max-image-preview:large" />',
     '<meta property="og:type" content="website" />',
-    '<meta property="og:site_name" content="LineZero" />',
     '<meta property="og:locale" content="en_IN" />',
+    '<meta property="og:site_name" content="LineZero" />',
     `<meta property="og:url" content="${SITE_URL}" />`,
     `<meta property="og:title" content="${esc(TITLE)}" />`,
     `<meta property="og:description" content="${esc(DESCRIPTION)}" />`,

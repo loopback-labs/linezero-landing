@@ -92,7 +92,7 @@ export default function Hero() {
             className="self-start inline-flex items-center gap-2 px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container whitespace-nowrap"
           >
             <span className="font-label text-label-sm px-2 py-0.5 rounded-full bg-light-primary text-light-on-primary">New</span>
-            <span className="font-label text-label-sm">For doctors and clinics in India</span>
+            <span className="font-label text-label-sm">For doctors and clinics</span>
           </span>
 
           <h1 className="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
