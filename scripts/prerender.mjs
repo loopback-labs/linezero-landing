@@ -1,5 +1,5 @@
 // Renders the app to static HTML after `vite build`, so crawlers and link previews get the full page
-// without running JavaScript. Also writes sitemap.xml.
+// without running JavaScript. Also writes sitemap.xml and robots.txt.
 import { readFile, writeFile, rm } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
@@ -31,5 +31,10 @@ await writeFile(
 `,
 );
 
+await writeFile(
+  path.join(dist, 'robots.txt'),
+  `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}sitemap.xml\n`,
+);
+
 await rm(path.join(root, 'dist-ssr'), { recursive: true, force: true });
-console.log(`Prerendered index.html and sitemap.xml for ${SITE_URL}`);
+console.log(`Prerendered index.html, sitemap.xml, and robots.txt for ${SITE_URL}`);
