@@ -1,7 +1,7 @@
 import { QUESTIONS } from './content/faq.js';
 
-// Absolute public URL of the site, with a trailing slash. Override with VITE_SITE_URL (e.g. for a custom domain).
-export const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://loopback-labs.github.io/linezero-landing/').replace(/\/?$/, '/');
+// Absolute public URL of the site, with a trailing slash. Override with VITE_SITE_URL (e.g. for staging or preview builds).
+export const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://linezero.in/').replace(/\/?$/, '/');
 
 export const TITLE = 'LineZero for Clinics — Cut Waiting Room Chaos & Front-Desk Calls';
 export const DESCRIPTION =
